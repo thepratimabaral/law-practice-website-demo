@@ -160,9 +160,13 @@ a {
 .hero-inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem;
   align-items: center;
+}
+
+.hero-text {
+  max-width: 32rem;
 }
 
 .hero-text h1 {
@@ -208,49 +212,52 @@ a {
   color: #f1f1f2;
 }
 
-.hero-card {
+.hero-visual {
   position: relative;
 }
 
-.hero-card-inner {
+.hero-photo-frame {
   position: relative;
-  background: radial-gradient(circle at top, #171926, #080a0f);
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: var(--shadow-soft);
-  padding: 1.5rem 1.5rem 1.3rem;
+  border-radius: 26px;
+  padding: 2px;
+  background: linear-gradient(145deg, rgba(211, 162, 104, 0.9), rgba(91, 118, 255, 0.4), transparent 70%);
+  box-shadow: 0 26px 55px rgba(0, 0, 0, 0.75);
 }
 
-.hero-card::before {
+.hero-photo-frame::before {
   content: "";
   position: absolute;
-  inset: -1px;
-  border-radius: calc(var(--radius-lg) + 1px);
-  padding: 1px;
-  background: linear-gradient(145deg, rgba(211, 162, 104, 0.7), rgba(146, 169, 255, 0.2), transparent 55%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.8;
+  inset: 16%;
+  border-radius: 22px;
+  background: radial-gradient(circle at top, rgba(0, 0, 0, 0.35), transparent 65%);
+  opacity: 0.9;
   pointer-events: none;
 }
 
-.hero-card-title {
-  margin: 0;
-  font-weight: 600;
-}
-
-.hero-card-text {
-  margin: 0.3rem 0 1rem;
-  color: var(--text-muted);
-  font-size: 0.88rem;
-}
-
-.hero-form {
+.hero-photo {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(5, 6, 8, 0.3), rgba(5, 6, 8, 0.9)),
+    url("https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&w=1200")
+      center/cover no-repeat;
+  height: 320px;
   display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  font-size: 0.85rem;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-photo span {
+  position: relative;
+  margin-bottom: 1.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f4f2ee;
 }
 
 label {
@@ -336,6 +343,35 @@ textarea {
   margin: 0.4rem 0 0;
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+.hero-badges {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.badge {
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  font-size: 0.78rem;
+}
+
+.badge-label {
+  display: block;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+}
+
+.badge-value {
+  display: block;
+  color: #f7f4ee;
 }
 
 .section {
@@ -635,6 +671,25 @@ textarea {
   color: rgba(161, 165, 176, 0.7);
 }
 
+/* simple fade-in animation */
+.fade-in,
+.fade-in-delayed {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.7s ease-out forwards;
+}
+
+.fade-in-delayed {
+  animation-delay: 0.18s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 900px) {
   .nav {
     display: none;
@@ -644,7 +699,7 @@ textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-card {
+  .hero-visual {
     order: -1;
   }
 
